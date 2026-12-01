@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My School Website</title>
+  <meta name="description" content="School website with photo galleries, certificates and games.">
+  <meta name="theme-color" content="#ff2ea6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/orbit.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tool.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#home" aria-label="Go to the top">
+      <img class="logo-img" alt="" width="32" height="32">
+      <span data-bind="school.name">School</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about">School</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#me">About me</a>
+      <a href="#tesda">TESDA</a>
+      <a href="#videos" id="nav-videos">Videos</a>
+      <a href="#lumi">Lumi games</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Landing page: CRT screen -->
+    <section class="hero" id="home" aria-label="Welcome">
+      <div class="crt-warp-container hero-crt" id="crt"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <img class="logo-img hero-logo" alt="School logo" width="460 height="110">
+        <p class="hero-kicker">WELCOME TO</p>
+        <h1 class="hero-title" data-bind="sc">TO MY HIGHSCHOOL JOURNEY :D</h1>
+        <p class="hero-tagline" data-bind="school.tagline"></p>
+        <a class="btn" href="#about">Enter <span aria-hidden="true">&#9656;</span></a>
+        <p class="hero-hint">Tip: click the screen to change the channel</p>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- About the school -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <p class="eyebrow">01 &middot; Our school</p>
+        <h2 class="section-title">About <span data-bind="school.name">the school</span></h2>
+        <div class="about-grid">
+          <div class="card prose reveal" id="about-text"></div>
+          <aside class="card facts reveal" aria-label="School facts">
+            <img class="logo-img facts-logo" alt="School logo" width="96" height="96">
+            <dl id="about-facts"></dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orbit galleries -->
+    <section class="section section-alt" id="gallery">
+      <div class="wrap">
+        <p class="eyebrow">02 &middot; Memories</p>
+        <h2 class="section-title">My Grade 7 to Grade 10 pictures</h2>
+        <p class="section-lead">Drag or swipe to spin each orbit, then click a picture to open it.</p>
+        <div id="orbits"></div>
+      </div>
+    </section>
+
+    <!-- About me -->
+    <section class="section" id="me">
+      <div class="wrap">
+        <p class="eyebrow">03 &middot; Hello</p>
+        <h2 class="section-title">About me</h2>
+        <div class="me-grid">
+          <figure class="card me-photo reveal" id="me-photo" hidden>
+            <img alt="Photo of me">
+          </figure>
+          <div class="card reveal">
+            <h3 class="me-name" data-bind="me.name">Your Name</h3>
+            <p class="me-bio" data-bind="me.bio"></p>
+            <dl class="details" id="me-details"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESDA certificates -->
+    <section class="section section-alt" id="tesda">
+      <div class="wrap">
+        <p class="eyebrow">04 &middot; Achievements</p>
+        <h2 class="section-title">My TESDA certificates</h2>
+        <p class="section-lead">Click a certificate to see it bigger.</p>
+        <div class="grid" id="tesda-grid"></div>
+      </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="section" id="videos" hidden>
+      <div class="wrap">
+        <p class="eyebrow">05 &middot; Watch</p>
+        <h2 class="section-title">My videos</h2>
+        <p class="section-lead">Press play to watch.</p>
+        <div class="videos" id="videos-grid"></div>
+      </div>
+    </section>
+
+    <!-- Lumi games -->
+    <section class="section section-alt" id="lumi">
+      <div class="wrap">
+        <p class="eyebrow">06 &middot; Play &amp; learn</p>
+        <h2 class="section-title">My Lumi games</h2>
+        <p class="section-lead">Click a picture to open it.</p>
+        <div class="grid" id="lumi-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img class="logo-img" alt="" width="40" height="40">
+    <p>&copy; <span id="year"></span> <span data-bind="school.name">School</span> &middot; made by <span data-bind="me.name">me</span></p>
+  </footer>
+
+  <!-- Picture viewer -->
+  <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Picture viewer">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous picture">&#8249;</button>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="">
+      <figcaption class="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Next picture">&#8250;</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/crt.js"></script>
+  <script src="js/orbit.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tool.js"></script>
+</body>
+</body>
+</html>
